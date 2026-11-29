@@ -381,7 +381,7 @@ function renderTags(tags) {
 function renderSpecs(p) {
    const d = p.dimensions;
    const specs = {
-      "Weight": `${p.weight} kg`,
+      "Weight": `${p.weight} lb`,
       "Dimensions": `${d.width} × ${d.height} × ${d.depth} cm`,
       "Warranty": p.warrantyInformation,
       "Shipping": p.shippingInformation,
