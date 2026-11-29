@@ -330,6 +330,7 @@ function clearFilters() {
 
 /* ---------- single product view ---------- */
 
+/* Fill in the single product view for one product and show it. */
 function showProduct(id) {
    currentProduct = findProduct(id);
    const p = currentProduct;
@@ -357,6 +358,7 @@ function showProduct(id) {
    showView("product");
 }
 
+/* Show whether the product is in stock. */
 function renderStock(p) {
    const stock = document.querySelector("#product-stock");
    const inStock = p.stock > 0;
@@ -364,6 +366,7 @@ function renderStock(p) {
    stock.classList.toggle("out", !inStock);
 }
 
+/* Show the product's tags as pills. */
 function renderTags(tags) {
    const pills = tags.map(tag => {
       const pill = document.createElement("span");
@@ -374,6 +377,7 @@ function renderTags(tags) {
    document.querySelector("#product-tags").replaceChildren(...pills);
 }
 
+/* Fill the Specifications tab. */
 function renderSpecs(p) {
    const d = p.dimensions;
    const specs = {
@@ -395,6 +399,7 @@ function renderSpecs(p) {
    }
 }
 
+/* Fill the Reviews tab with one item per review. */
 function renderReviews(reviews) {
    const items = reviews.map(review => {
       const item = cloneTemplate("#review-template");
@@ -408,6 +413,7 @@ function renderReviews(reviews) {
    document.querySelector("#tab-reviews").replaceChildren(...items);
 }
 
+/* Show the chosen tab (specs or reviews) and hide the other. */
 function showTab(name) {
    for (const button of document.querySelectorAll(".tab-btn")) {
       button.classList.toggle("active", button.dataset.value === name);
@@ -416,6 +422,7 @@ function showTab(name) {
    document.querySelector("#tab-reviews").hidden = name !== "reviews";
 }
 
+/* Read the quantity box; anything below 1 counts as 1. */
 function readQuantity() {
    const quantity = Number(document.querySelector("#product-quantity").value);
    return quantity >= 1 ? Math.floor(quantity) : 1;
@@ -423,18 +430,21 @@ function readQuantity() {
 
 /* ---------- shopping cart ---------- */
 
+/* Add a product to the cart, update the badge and show a toast. */
 function addToCart(id, quantity) {
    cart.add(id, quantity);
    updateCartCount();
    showToast(`Added ${quantity} × ${findProduct(id).title} to your cart`);
 }
 
+/* Remove a product from the cart and redraw the cart. */
 function removeFromCart(id) {
    cart.remove(id);
    updateCartCount();
    renderCart();
 }
 
+/* Save a new quantity typed into a cart row. */
 function handleQuantityChange(event) {
    const quantity = Number(event.target.value);
    if (quantity >= 1) {
@@ -444,10 +454,12 @@ function handleQuantityChange(event) {
    renderCart();
 }
 
+/* Update the number shown on the Cart link in the header. */
 function updateCartCount() {
    document.querySelector("#cart-count").textContent = cart.count;
 }
 
+/* Draw the cart rows, or the empty message if the cart is empty. */
 function renderCart() {
    const rows = cart.items.map(item => createCartRow(findProduct(item.id), item.quantity));
    document.querySelector("#cart-items").replaceChildren(...rows);
@@ -461,6 +473,7 @@ function renderCart() {
    renderSummary();
 }
 
+/* Build one table row for an item in the cart. */
 function createCartRow(product, quantity) {
    const row = cloneTemplate("#cart-row-template");
    const img = row.querySelector(".cart-thumb");
@@ -491,6 +504,7 @@ function calculateSummary() {
    return { merchandise, shipping, tax, total: merchandise + shipping + tax };
 }
 
+/* Show the merchandise, shipping, tax and total. */
 function renderSummary() {
    const summary = calculateSummary();
    document.querySelector("#sum-merchandise").textContent = money.format(summary.merchandise);
@@ -499,6 +513,7 @@ function renderSummary() {
    document.querySelector("#sum-total").textContent = money.format(summary.total);
 }
 
+/* Place the order: empty the cart, show a message and go home. */
 function checkout() {
    cart.clear();
    updateCartCount();
