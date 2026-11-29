@@ -135,6 +135,7 @@ function showView(name) {
 
 /* ---------- helpers ---------- */
 
+/* Return the product with the given id. */
 function findProduct(id) {
    return products.find(p => p.id === id);
 }
@@ -171,6 +172,7 @@ function createProductCard(product) {
    return card;
 }
 
+/* Show a short message in the bottom corner for a few seconds. */
 function showToast(message) {
    const toast = document.querySelector("#toast");
    toast.textContent = message;
@@ -180,6 +182,7 @@ function showToast(message) {
 
 /* ---------- home + category views ---------- */
 
+/* Add the featured product cards to the home view. */
 function renderFeatured() {
    const list = document.querySelector("#featured-list");
    for (const id of FEATURED_IDS) {
@@ -187,10 +190,12 @@ function renderFeatured() {
    }
 }
 
+/* Return a sorted list of category names (a Set removes the duplicates). */
 function getCategories() {
    return [...new Set(products.map(p => p.category))].sort();
 }
 
+/* Build one card per category, using the first product's picture. */
 function renderCategories() {
    const list = document.querySelector("#category-list");
    for (const category of getCategories()) {
