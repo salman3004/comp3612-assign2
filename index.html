@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="utf-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>Shopfront | COMP 3612 Assignment 2</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="css/styles.css">
+   <script type="module" src="js/app.js"></script>
+</head>
+<body>
+
+   <!-- ===== Header (same on every view) ===== -->
+   <header class="site-header">
+      <div class="container header-inner">
+         <a href="#" class="logo" data-action="view" data-value="home">
+            <span class="logo-mark">S</span> Shopfront
+         </a>
+         <nav class="main-nav">
+            <a href="#" data-action="view" data-value="home">Home</a>
+            <a href="#" data-action="view" data-value="browse">Browse</a>
+            <a href="#" data-action="view" data-value="categories">Category</a>
+            <a href="#" data-action="about">About</a>
+         </nav>
+         <a href="#" class="cart-link" data-action="view" data-value="cart">
+            Cart <span id="cart-count" class="badge">0</span>
+         </a>
+      </div>
+   </header>
+
+   <main class="container">
+
+      <p id="status-message" class="status-message">Loading products...</p>
+
+      <!-- ===== Home view ===== -->
+      <article id="home" class="view" hidden>
+         <section class="hero">
+            <div class="hero-text">
+               <p class="eyebrow">New season, new finds</p>
+               <h1>Everything you need, all in one place.</h1>
+               <p>From furniture and fragrances to laptops and groceries, browse over 100 hand-picked products.</p>
+               <div class="hero-buttons">
+                  <a href="#" class="btn btn-primary" data-action="view" data-value="browse">Shop all products</a>
+                  <a href="#" class="btn btn-outline" data-action="view" data-value="categories">View categories</a>
+               </div>
+            </div>
+            <img class="hero-image" src="https://cdn.dummyjson.com/product-images/furniture/annibale-colombo-sofa/1.webp" alt="Grey sofa">
+         </section>
+
+         <section class="perks">
+            <div><strong>Free shipping</strong><span>On orders over $500</span></div>
+            <div><strong>Easy returns</strong><span>Hassle-free policy</span></div>
+            <div><strong>Secure checkout</strong><span>Your cart is saved</span></div>
+         </section>
+
+         <section>
+            <h2 class="section-title">Featured products</h2>
+            <div id="featured-list" class="product-grid featured-grid"></div>
+         </section>
+      </article>
+
+      <!-- ===== Category view ===== -->
+      <article id="categories" class="view" hidden>
+         <section class="page-hero">
+            <h1>Shop by category</h1>
+            <p>Pick a category to see all of its products.</p>
+         </section>
+         <div id="category-list" class="category-grid"></div>
+      </article>
+
+      <!-- ===== Browse view ===== -->
+      <article id="browse" class="view browse-layout" hidden>
+         <section id="filters" class="filters">
+            <h2>Departments</h2>
+
+            <details open>
+               <summary>Name</summary>
+               <input type="search" id="filter-name" placeholder="Search by name">
+            </details>
+
+            <details open>
+               <summary>Category</summary>
+               <div id="filter-categories" class="checkbox-list"></div>
+            </details>
+
+            <details open>
+               <summary>Rating</summary>
+               <div class="checkbox-list stars-list">
+                  <label><input type="checkbox" name="rating" value="5"> <span class="stars">★★★★★</span></label>
+                  <label><input type="checkbox" name="rating" value="4"> <span class="stars">★★★★☆</span></label>
+                  <label><input type="checkbox" name="rating" value="3"> <span class="stars">★★★☆☆</span></label>
+                  <label><input type="checkbox" name="rating" value="2"> <span class="stars">★★☆☆☆</span></label>
+                  <label><input type="checkbox" name="rating" value="1"> <span class="stars">★☆☆☆☆</span></label>
+               </div>
+            </details>
+
+            <details open>
+               <summary>Price</summary>
+               <label class="price-input">Over $ <input type="number" id="filter-over" min="0"></label>
+               <label class="price-input">Under $ <input type="number" id="filter-under" min="0"></label>
+            </details>
+         </section>
+
+         <section id="results" class="results">
+            <div class="results-bar">
+               <p id="results-count"></p>
+               <label>Sort
+                  <select id="sort-select">
+                     <option value="name">Product name (A-Z)</option>
+                     <option value="price">Price (low to high)</option>
+                     <option value="category">Category</option>
+                  </select>
+               </label>
+            </div>
+            <div class="active-filters">
+               <div id="filter-chips" class="chips"></div>
+               <button class="btn-link" data-action="clear-filters">✕ Clear all</button>
+            </div>
+            <p id="no-results" class="empty-message" hidden>No products match your filters. Try removing some.</p>
+            <div id="results-list" class="product-grid"></div>
+         </section>
+      </article>
+
+      <!-- ===== Single product view ===== -->
+      <article id="product" class="view" hidden>
+         <nav class="breadcrumb">
+            <a href="#" data-action="view" data-value="home">Home</a> ›
+            <a href="#" id="crumb-category" data-action="category"></a> ›
+            <span id="crumb-title"></span>
+         </nav>
+
+         <section class="product-detail">
+            <img id="product-image" class="product-image" src="" alt="">
+            <div class="product-info">
+               <p id="product-brand" class="eyebrow"></p>
+               <h1 id="product-title"></h1>
+               <p id="product-price" class="product-price"></p>
+               <p class="meta"><span id="product-rating" class="stars"></span> <span id="product-sku"></span></p>
+               <div id="product-tags" class="tags"></div>
+               <p id="product-stock" class="stock"></p>
+               <p id="product-description"></p>
+               <div class="add-box">
+                  <label>Quantity <input type="number" id="product-quantity" value="1" min="1"></label>
+                  <button id="product-add" class="btn btn-primary" data-action="add-single">+ Add to Cart</button>
+               </div>
+            </div>
+         </section>
+
+         <section class="tabs">
+            <div class="tab-buttons">
+               <button class="tab-btn active" data-action="tab" data-value="specs">Specifications</button>
+               <button class="tab-btn" data-action="tab" data-value="reviews">Reviews</button>
+            </div>
+            <dl id="tab-specs" class="tab-panel specs"></dl>
+            <ul id="tab-reviews" class="tab-panel reviews" hidden></ul>
+         </section>
+      </article>
+
+      <!-- ===== Shopping cart view ===== -->
+      <article id="cart" class="view" hidden>
+         <h1 class="section-title">Shopping Cart</h1>
+         <p id="cart-empty" class="empty-message" hidden>Your cart is empty. <a href="#" data-action="view" data-value="browse">Start shopping</a></p>
+
+         <table id="cart-table" class="cart-table">
+            <thead>
+               <tr><th></th><th colspan="2">Item</th><th>Price</th><th>Quantity</th><th>Subtotal</th></tr>
+            </thead>
+            <tbody id="cart-items"></tbody>
+         </table>
+
+         <div class="cart-bottom">
+            <section class="shipping-box">
+               <h2>Shipping</h2>
+               <label>Method
+                  <select id="shipping-method">
+                     <option value="standard">Standard</option>
+                     <option value="express">Express</option>
+                     <option value="priority">Priority</option>
+                  </select>
+               </label>
+               <label>Destination
+                  <select id="shipping-destination">
+                     <option value="canada">Canada</option>
+                     <option value="usa">United States</option>
+                     <option value="international">International</option>
+                  </select>
+               </label>
+            </section>
+
+            <section class="summary-box">
+               <h2>Summary</h2>
+               <dl class="summary">
+                  <dt>Merchandise</dt><dd id="sum-merchandise"></dd>
+                  <dt>Shipping</dt><dd id="sum-shipping"></dd>
+                  <dt>Tax</dt><dd id="sum-tax"></dd>
+                  <dt class="total">Total</dt><dd id="sum-total" class="total"></dd>
+               </dl>
+               <button id="checkout-btn" class="btn btn-primary btn-wide" data-action="checkout">Checkout</button>
+            </section>
+         </div>
+      </article>
+   </main>
+
+   <!-- ===== Footer (same on every view) ===== -->
+   <footer class="site-footer">
+      <div class="container footer-inner">
+         <div>
+            <p class="logo"><span class="logo-mark">S</span> Shopfront</p>
+            <p>COMP 3612 Assignment 2 by Salman Tajammal</p>
+         </div>
+         <div>
+            <a href="https://github.com/salman3004/comp3612-assign2" target="_blank">GitHub repository</a>
+            <a href="#" data-action="about">About this site</a>
+         </div>
+         <p class="copyright">&copy; 2026 Shopfront. Product data from DummyJSON.</p>
+      </div>
+   </footer>
+
+   <!-- ===== About dialog ===== -->
+   <dialog id="about-dialog" class="about">
+      <button class="close-x" data-action="close-about" aria-label="Close">✕</button>
+      <h2>About Shopfront</h2>
+      <p>Shopfront is a single-page shopping app made for COMP 3612 (Web Development) Assignment 2.
+         You can browse and filter products, view their details and keep a shopping cart that is saved between visits.</p>
+
+      <h3>Technologies</h3>
+      <ul class="tech-list">
+         <li>HTML5 (one page, with a &lt;dialog&gt; and &lt;template&gt; elements)</li>
+         <li>CSS (hand-written, using grid and flexbox)</li>
+         <li>JavaScript (ES modules, fetch, localStorage, no libraries)</li>
+         <li>Product data from the DummyJSON API</li>
+      </ul>
+
+      <h3>Author</h3>
+      <p>Salman Tajammal</p>
+
+      <h3>Source code</h3>
+      <p><a href="https://github.com/salman3004/comp3612-assign2" target="_blank">github.com/salman3004/comp3612-assign2</a></p>
+
+      <button class="btn btn-outline" data-action="close-about">Close</button>
+   </dialog>
+
+   <!-- Toast notification -->
+   <div id="toast" class="toast"></div>
+
+   <!-- ===== Templates used by app.js ===== -->
+   <template id="product-card-template">
+      <article class="product-card">
+         <a href="#" class="card-link" data-action="product">
+            <img src="" alt="">
+            <h3></h3>
+         </a>
+         <div class="card-footer">
+            <span class="price"></span>
+            <button class="add-btn" data-action="add-to-cart" title="Add to cart">+</button>
+         </div>
+      </article>
+   </template>
+
+   <template id="category-card-template">
+      <a href="#" class="category-card" data-action="category">
+         <img src="" alt="">
+         <h3></h3>
+         <span class="count"></span>
+      </a>
+   </template>
+
+   <template id="cart-row-template">
+      <tr>
+         <td><button class="remove-btn" data-action="remove-item" title="Remove item">−</button></td>
+         <td><img class="cart-thumb" src="" alt=""></td>
+         <td class="cart-title"></td>
+         <td class="cart-price"></td>
+         <td><input type="number" class="cart-qty" min="1"></td>
+         <td class="cart-subtotal"></td>
+      </tr>
+   </template>
+
+   <template id="review-template">
+      <li class="review">
+         <div class="review-head">
+            <strong class="review-name"></strong>
+            <span class="stars"></span>
+            <span class="review-date"></span>
+         </div>
+         <p class="review-comment"></p>
+      </li>
+   </template>
+
+</body>
+</html>
