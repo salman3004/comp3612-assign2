@@ -221,6 +221,7 @@ function browseCategory(category) {
 
 /* ---------- browse view ---------- */
 
+/* Add a checkbox for each category to the filter panel. */
 function renderCategoryFilters() {
    const container = document.querySelector("#filter-categories");
    for (const category of getCategories()) {
@@ -234,6 +235,7 @@ function renderCategoryFilters() {
    }
 }
 
+/* Return the values of the checked boxes with this name. */
 function checkedValues(name) {
    return [...document.querySelectorAll(`#filters input[name="${name}"]:checked`)].map(box => box.value);
 }
@@ -259,6 +261,7 @@ function matchesFilters(product, filters) {
    return true;
 }
 
+/* Sort the list by name, price or category. */
 function sortProducts(list, sortBy) {
    const compare = {
       name: (a, b) => a.title.localeCompare(b.title),
@@ -268,6 +271,7 @@ function sortProducts(list, sortBy) {
    return list.sort(compare[sortBy]);
 }
 
+/* Filter and sort the products, then show them in the results grid. */
 function renderResults() {
    const filters = getFilters();
    const sortBy = document.querySelector("#sort-select").value;
@@ -291,6 +295,7 @@ function renderFilterChips(filters) {
    document.querySelector("#filter-chips").replaceChildren(...chips);
 }
 
+/* Make one filter chip button. */
 function createChip(text, filter, value) {
    const chip = document.createElement("button");
    chip.className = "chip";
@@ -301,6 +306,7 @@ function createChip(text, filter, value) {
    return chip;
 }
 
+/* Turn off one filter (uncheck its box or empty its input). */
 function removeFilter(filter, value) {
    if (filter === "category" || filter === "rating") {
       document.querySelector(`#filters input[name="${filter}"][value="${value}"]`).checked = false;
@@ -310,6 +316,7 @@ function removeFilter(filter, value) {
    renderResults();
 }
 
+/* Turn off every filter. */
 function clearFilters() {
    for (const input of document.querySelectorAll("#filters input")) {
       if (input.type === "checkbox") {
