@@ -1,5 +1,5 @@
 /*
-   COMP 3612 Assignment 2 - Shopfront single-page app
+   COMP 3612 Assignment 2 - Salman's Store single-page app
    Author: Salman Tajammal
 
    How it works:

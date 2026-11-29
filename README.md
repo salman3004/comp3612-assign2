@@ -1,4 +1,4 @@
-# Shopfront – COMP 3612 Assignment 2
+# Salman's Store – COMP 3612 Assignment 2
 
 A single-page shopping app written in plain HTML, CSS and JavaScript (no libraries or frameworks).
 
