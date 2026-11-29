@@ -13,10 +13,15 @@ import { Cart } from "./cart.js";
 
 /* ---------- settings ---------- */
 const API_URL = "https://dummyjson.com/products?limit=100";
+// localStorage key where the product data is saved
 const PRODUCTS_KEY = "products";
+// ids of the products shown on the home page
 const FEATURED_IDS = [12, 78, 95, 47];
+// 5% tax, only charged for Canada
 const TAX_RATE = 0.05;
+// orders above this amount get free shipping
 const FREE_SHIPPING_OVER = 500;
+// shipping price for each method and destination
 const SHIPPING_COSTS = {
    standard: { canada: 10, usa: 15, international: 20 },
    express: { canada: 25, usa: 25, international: 30 },
@@ -25,14 +30,18 @@ const SHIPPING_COSTS = {
 
 /* ---------- app state ---------- */
 let products = [];
+// the product shown in the single product view
 let currentProduct = null;
+// the shopping cart (see cart.js)
 const cart = new Cart();
 
+// formats numbers as prices, e.g. 9.5 -> $9.50
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
 
 /* ---------- start up ---------- */
 init();
 
+/* Load the data, build every view, then show the home view. */
 async function init() {
    products = await loadProducts();
    if (products.length === 0) return;
@@ -88,6 +97,7 @@ const actions = {
    "close-about": () => document.querySelector("#about-dialog").close()
 };
 
+/* Set up the event listeners the app needs (clicks, filters, sort, cart). */
 function addListeners() {
    document.addEventListener("click", handleClick);
    document.querySelector("#filters").addEventListener("input", renderResults);
@@ -97,6 +107,7 @@ function addListeners() {
    document.querySelector("#shipping-destination").addEventListener("change", renderSummary);
 }
 
+/* Find the clicked element's data-action and run the matching function. */
 function handleClick(event) {
    const element = event.target.closest("[data-action]");
    if (!element) return;
